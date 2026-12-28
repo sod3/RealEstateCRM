@@ -1,0 +1,142 @@
+{
+    "ope-184-demo-kos-melati-indah": {
+        "name": "Melati Indah Boarding House",
+        "address": "10 Melati Street, Neighborhood 03, Community 05",
+        "region_name": "West Java",
+        "city_name": "Bandung City",
+        "postal_code": "40111",
+        "phone": "081234567890",
+        "description": "A comfortable boarding house in the city center with easy access to campuses and shopping centers.",
+        "legacy": {
+            "name": "Kos Melati Indah",
+            "address": "Jl. Melati No. 10, RT 03/RW 05",
+            "description": "Kos nyaman di pusat kota dengan akses mudah ke kampus dan pusat perbelanjaan."
+        }
+    },
+    "ope-184-demo-kos-mawar-putih": {
+        "name": "Mawar Putih Boarding House",
+        "address": "25 Mawar Street, Sukamaju Urban Village",
+        "region_name": "Jakarta Special Capital Region",
+        "city_name": "South Jakarta City",
+        "postal_code": "12110",
+        "phone": "081234567891",
+        "description": "An upscale boarding house with a full range of amenities, including air conditioning and Wi-Fi, with electricity included.",
+        "legacy": {
+            "name": "Kos Mawar Putih",
+            "address": "Jl. Mawar No. 25, Kelurahan Sukamaju",
+            "description": "Kos eksklusif dengan fasilitas lengkap, AC, WiFi, dan listrik termasuk."
+        }
+    },
+    "ope-184-demo-kos-kenanga-asri": {
+        "name": "Kenanga Asri Boarding House",
+        "address": "7 Kenanga Street, Griya Asri Housing Estate",
+        "region_name": "East Java",
+        "city_name": "Surabaya City",
+        "postal_code": "60111",
+        "phone": "081234567892",
+        "description": "A boarding house with a leafy garden, ideal for working professionals and students.",
+        "legacy": {
+            "name": "Kos Kenanga Asri",
+            "address": "Jl. Kenanga No. 7, Perumahan Griya Asri",
+            "description": "Kos asri dengan taman hijau, cocok untuk pekerja dan mahasiswa."
+        }
+    },
+    "ope-184-demo-kos-dahlia-permai": {
+        "name": "Dahlia Permai Boarding House",
+        "address": "33 Dahlia Street, Caturtunggal Urban Village",
+        "region_name": "Special Region of Yogyakarta",
+        "city_name": "Sleman Regency",
+        "postal_code": "55281",
+        "phone": "081234567893",
+        "description": "A conveniently located boarding house near Gadjah Mada University in a safe, comfortable neighborhood.",
+        "legacy": {
+            "name": "Kos Dahlia Permai",
+            "address": "Jl. Dahlia No. 33, Kelurahan Caturtunggal",
+            "description": "Kos strategis dekat kampus UGM, lingkungan aman dan nyaman."
+        }
+    },
+    "ope-184-demo-kos-anggrek-residence": {
+        "name": "Anggrek Residence Boarding House",
+        "address": "15 Anggrek Raya Street, South Denpasar District",
+        "region_name": "Bali",
+        "city_name": "Denpasar City",
+        "postal_code": "80221",
+        "phone": "081234567894",
+        "description": "A modern boarding house with a swimming pool and shared lounge.",
+        "legacy": {
+            "name": "Kos Anggrek Residence",
+            "address": "Jl. Anggrek Raya No. 15, Kecamatan Denpasar Selatan",
+            "description": "Kos modern dengan kolam renang dan area lounge bersama."
+        }
+    },
+    "ope-184-demo-kos-tulip-hijau": {
+        "name": "Green Tulip Boarding House",
+        "address": "5A Tulip Street, Tembalang Urban Village",
+        "region_name": "Central Java",
+        "city_name": "Semarang City",
+        "postal_code": "50271",
+        "phone": "081234567895",
+        "description": "A newly built boarding house with a minimalist design near Diponegoro University.",
+        "legacy": {
+            "name": "Kos Tulip Hijau",
+            "address": "Jl. Tulip No. 5A, Kelurahan Tembalang",
+            "description": "Kos baru dengan desain minimalis, dekat kampus UNDIP."
+        }
+    },
+    "ope-184-demo-kos-bougenville-suites": {
+        "name": "Bougainvillea Suites Boarding House",
+        "address": "88 Bougenville Street, Medan Baru District",
+        "region_name": "North Sumatra",
+        "city_name": "Medan City",
+        "postal_code": "20111",
+        "phone": "081234567896",
+        "description": "Premium, fully furnished accommodation with private bathrooms.",
+        "legacy": {
+            "name": "Kos Bougenville Suites",
+            "address": "Jl. Bougenville No. 88, Kecamatan Medan Baru",
+            "description": "Kos premium full furnished dengan kamar mandi dalam."
+        }
+    },
+    "ope-184-demo-kos-flamboyan-indah": {
+        "name": "Flamboyan Indah Boarding House",
+        "address": "12 Flamboyan Street, Panakkukang Urban Village",
+        "region_name": "South Sulawesi",
+        "city_name": "Makassar City",
+        "postal_code": "90231",
+        "phone": "081234567897",
+        "description": "A comfortable boarding house near business and shopping centers.",
+        "legacy": {
+            "name": "Kos Flamboyan Indah",
+            "address": "Jl. Flamboyan No. 12, Kelurahan Panakkukang",
+            "description": "Kos nyaman dekat pusat bisnis dan perbelanjaan."
+        }
+    },
+    "ope-184-demo-kos-cendana-asri": {
+        "name": "Cendana Asri Boarding House",
+        "address": "3 Cendana Raya Street, Sukolilo District",
+        "region_name": "East Java",
+        "city_name": "Surabaya City",
+        "postal_code": "60111",
+        "phone": "081234567898",
+        "description": "A family-friendly boarding house in a leafy setting with ample parking.",
+        "legacy": {
+            "name": "Kos Cendana Asri",
+            "address": "Jl. Cendana Raya No. 3, Kecamatan Sukolilo",
+            "description": "Kos keluarga dengan suasana asri dan parkir luas."
+        }
+    },
+    "ope-184-demo-kos-cempaka-residence": {
+        "name": "Cempaka Residence Boarding House",
+        "address": "20 Cempaka Street, Coblong District",
+        "region_name": "West Java",
+        "city_name": "Bandung City",
+        "postal_code": "40131",
+        "phone": "081234567899",
+        "description": "A boarding house in the Upper Dago area with city views.",
+        "legacy": {
+            "name": "Kos Cempaka Residence",
+            "address": "Jl. Cempaka No. 20, Kecamatan Coblong",
+            "description": "Kos di kawasan Dago atas dengan pemandangan kota."
+        }
+    }
+}

@@ -1,0 +1,183 @@
+[
+  {
+    "id": 11,
+    "province": "Aceh",
+    "legacy_name": "Aceh (NAD)"
+  },
+  {
+    "id": 12,
+    "province": "North Sumatra",
+    "legacy_name": "Sumatera Utara"
+  },
+  {
+    "id": 13,
+    "province": "West Sumatra",
+    "legacy_name": "Sumatera Barat"
+  },
+  {
+    "id": 14,
+    "province": "Riau"
+  },
+  {
+    "id": 15,
+    "province": "Jambi"
+  },
+  {
+    "id": 16,
+    "province": "South Sumatra",
+    "legacy_name": "Sumatera Selatan"
+  },
+  {
+    "id": 17,
+    "province": "Bengkulu"
+  },
+  {
+    "id": 18,
+    "province": "Lampung"
+  },
+  {
+    "id": 19,
+    "province": "Bangka Belitung Islands",
+    "legacy_name": "Kepulauan Bangka Belitung"
+  },
+  {
+    "id": 21,
+    "province": "Riau Islands",
+    "legacy_name": "Kepulauan Riau"
+  },
+  {
+    "id": 31,
+    "province": "Jakarta Special Capital Region",
+    "legacy_name": "DKI Jakarta"
+  },
+  {
+    "id": 32,
+    "province": "West Java",
+    "legacy_name": "Jawa Barat"
+  },
+  {
+    "id": 33,
+    "province": "Central Java",
+    "legacy_name": "Jawa Tengah"
+  },
+  {
+    "id": 34,
+    "province": "Special Region of Yogyakarta",
+    "legacy_name": "DI Yogyakarta"
+  },
+  {
+    "id": 35,
+    "province": "East Java",
+    "legacy_name": "Jawa Timur"
+  },
+  {
+    "id": 36,
+    "province": "Banten"
+  },
+  {
+    "id": 51,
+    "province": "Bali"
+  },
+  {
+    "id": 52,
+    "province": "West Nusa Tenggara",
+    "legacy_name": "Nusa Tenggara Barat"
+  },
+  {
+    "id": 53,
+    "province": "East Nusa Tenggara",
+    "legacy_name": "Nusa Tenggara Timur"
+  },
+  {
+    "id": 61,
+    "province": "West Kalimantan",
+    "legacy_name": "Kalimantan Barat"
+  },
+  {
+    "id": 62,
+    "province": "Central Kalimantan",
+    "legacy_name": "Kalimantan Tengah"
+  },
+  {
+    "id": 63,
+    "province": "South Kalimantan",
+    "legacy_name": "Kalimantan Selatan"
+  },
+  {
+    "id": 64,
+    "province": "East Kalimantan",
+    "legacy_name": "Kalimantan Timur"
+  },
+  {
+    "id": 65,
+    "province": "North Kalimantan",
+    "legacy_name": "Kalimantan Utara"
+  },
+  {
+    "id": 71,
+    "province": "North Sulawesi",
+    "legacy_name": "Sulawesi Utara"
+  },
+  {
+    "id": 72,
+    "province": "Central Sulawesi",
+    "legacy_name": "Sulawesi Tengah"
+  },
+  {
+    "id": 73,
+    "province": "South Sulawesi",
+    "legacy_name": "Sulawesi Selatan"
+  },
+  {
+    "id": 74,
+    "province": "Southeast Sulawesi",
+    "legacy_name": "Sulawesi Tenggara"
+  },
+  {
+    "id": 75,
+    "province": "Gorontalo"
+  },
+  {
+    "id": 76,
+    "province": "West Sulawesi",
+    "legacy_name": "Sulawesi Barat"
+  },
+  {
+    "id": 81,
+    "province": "Maluku"
+  },
+  {
+    "id": 82,
+    "province": "North Maluku",
+    "legacy_name": "Maluku Utara"
+  },
+  {
+    "id": 91,
+    "province": "Papua"
+  },
+  {
+    "id": 92,
+    "province": "West Papua",
+    "legacy_name": "Papua Barat"
+  },
+  {
+    "id": 93,
+    "province": "South Papua",
+    "legacy_name": "Papua Selatan"
+  },
+  {
+    "id": 94,
+    "province": "Central Papua",
+    "legacy_name": "Papua Tengah"
+  },
+  {
+    "id": 95,
+    "province": "Highland Papua",
+    "legacy_name": "Papua Pegunungan"
+  },
+  {
+    "id": 96,
+    "province": "Southwest Papua",
+    "legacy_name": "Papua Barat Daya"
+  }
+]
