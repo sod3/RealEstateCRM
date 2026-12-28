@@ -20,19 +20,19 @@ describe('Property', function () {
     });
 
     it('auto-generates slug from name', function () {
-        $property = Property::factory()->create(['name' => 'Kos Melati']);
+        $property = Property::factory()->create(['name' => 'Garden View']);
 
-        expect($property->slug)->toBe('kos-melati');
+        expect($property->slug)->toBe('garden-view');
     });
 
     it('appends suffix when slug already exists', function () {
-        $first = Property::factory()->create(['name' => 'Kos Melati']);
-        $second = Property::factory()->create(['name' => 'Kos Melati']);
-        $third = Property::factory()->create(['name' => 'Kos Melati']);
+        $first = Property::factory()->create(['name' => 'Garden View']);
+        $second = Property::factory()->create(['name' => 'Garden View']);
+        $third = Property::factory()->create(['name' => 'Garden View']);
 
-        expect($first->slug)->toBe('kos-melati');
-        expect($second->slug)->toBe('kos-melati-1');
-        expect($third->slug)->toBe('kos-melati-2');
+        expect($first->slug)->toBe('garden-view');
+        expect($second->slug)->toBe('garden-view-1');
+        expect($third->slug)->toBe('garden-view-2');
     });
 
     it('belongs to many users', function () {

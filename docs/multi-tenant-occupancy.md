@@ -5,14 +5,14 @@
 
 ## Context
 
-The kos (boarding house) market commonly requires shared units — multiple tenants occupying a single unit, splitting the rent.
+The boarding house market commonly requires shared units — multiple tenants occupying a single unit, splitting the rent.
 
 ## Implementation
 
 ### Model: Shared Unit Lease (Indonesia-First)
 
 One Unit lease per Unit, with multiple tenants on that lease. This matches how
-kos owners think about unit pricing — a unit costs X, not a bed costs X.
+boarding house owners think about unit pricing — a unit costs X, not a bed costs X.
 
 OPE-220 also permits a whole-property Lease with no Unit target. Every Lease
 still has direct Property lineage. On a hybrid Property, an active
@@ -161,7 +161,7 @@ public function leases(): BelongsToMany
 
 - Currently overdue tracking is per-lease (one overdue amount per unit)
 - Future: could track per-tenant overdue if payment splitting is implemented
-- Likely unnecessary: kos owners typically chase the primary tenant for full payment
+- Likely unnecessary: boarding house owners typically chase the primary tenant for full payment
 
 ### Waitlist / Unit Queue
 

@@ -11,7 +11,7 @@ OpenKOS needs clear internal structure without operational overhead. The alterna
 - **Unstructured monolith** — fat controllers and models; fast at first, unmaintainable at scale.
 - **Modular monolith** — one deployable, with enforced internal layering and domain slices.
 
-The app is self-hosted by individual kos owners ([ADR-001](001-single-tenant.md)): a single PHP process with a database is the only realistic deployment target. Microservices are off the table on operational grounds alone.
+The app is self-hosted by individual boarding house owners ([ADR-001](001-single-tenant.md)): a single PHP process with a database is the only realistic deployment target. Microservices are off the table on operational grounds alone.
 
 ## Decision
 

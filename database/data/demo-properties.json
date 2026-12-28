@@ -1,6 +1,6 @@
 {
     "ope-184-demo-kos-melati-indah": {
-        "name": "Melati Indah Boarding House",
+        "name": "Jasmine Garden Boarding House",
         "address": "10 Melati Street, Neighborhood 03, Community 05",
         "region_name": "West Java",
         "city_name": "Bandung City",
@@ -14,7 +14,7 @@
         }
     },
     "ope-184-demo-kos-mawar-putih": {
-        "name": "Mawar Putih Boarding House",
+        "name": "White Rose Boarding House",
         "address": "25 Mawar Street, Sukamaju Urban Village",
         "region_name": "Jakarta Special Capital Region",
         "city_name": "South Jakarta City",
@@ -28,7 +28,7 @@
         }
     },
     "ope-184-demo-kos-kenanga-asri": {
-        "name": "Kenanga Asri Boarding House",
+        "name": "Ylang-Ylang Garden Boarding House",
         "address": "7 Kenanga Street, Griya Asri Housing Estate",
         "region_name": "East Java",
         "city_name": "Surabaya City",
@@ -42,7 +42,7 @@
         }
     },
     "ope-184-demo-kos-dahlia-permai": {
-        "name": "Dahlia Permai Boarding House",
+        "name": "Dahlia Garden Boarding House",
         "address": "33 Dahlia Street, Caturtunggal Urban Village",
         "region_name": "Special Region of Yogyakarta",
         "city_name": "Sleman Regency",
@@ -56,7 +56,7 @@
         }
     },
     "ope-184-demo-kos-anggrek-residence": {
-        "name": "Anggrek Residence Boarding House",
+        "name": "Orchid Residence Boarding House",
         "address": "15 Anggrek Raya Street, South Denpasar District",
         "region_name": "Bali",
         "city_name": "Denpasar City",
@@ -98,7 +98,7 @@
         }
     },
     "ope-184-demo-kos-flamboyan-indah": {
-        "name": "Flamboyan Indah Boarding House",
+        "name": "Royal Poinciana Boarding House",
         "address": "12 Flamboyan Street, Panakkukang Urban Village",
         "region_name": "South Sulawesi",
         "city_name": "Makassar City",
@@ -112,7 +112,7 @@
         }
     },
     "ope-184-demo-kos-cendana-asri": {
-        "name": "Cendana Asri Boarding House",
+        "name": "Sandalwood Grove Boarding House",
         "address": "3 Cendana Raya Street, Sukolilo District",
         "region_name": "East Java",
         "city_name": "Surabaya City",
@@ -126,7 +126,7 @@
         }
     },
     "ope-184-demo-kos-cempaka-residence": {
-        "name": "Cempaka Residence Boarding House",
+        "name": "Champak Residence Boarding House",
         "address": "20 Cempaka Street, Coblong District",
         "region_name": "West Java",
         "city_name": "Bandung City",

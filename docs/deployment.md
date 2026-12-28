@@ -86,6 +86,31 @@ containers. After installing, enabling, disabling, or updating a runtime plugin,
 FrankenPHP workers, queue workers, and the scheduler so each process boots the new plugin
 set. Runtime plugin installation never changes the root Composer files.
 
+## Vercel web service
+
+Use the Services framework preset and the repository root. `vercel.json`
+routes HTTP traffic to the production Dockerfile. PHP 8.4 and Composer run
+in that build, including the Wayfinder generation step before Vite compiles
+the frontend. Enable Fluid compute with Active CPU pricing for the Container
+Runtime and clear any build, install, or output overrides from the old Vite
+configuration.
+
+Set `PORT=8080`, `APP_ENV=production`, `APP_DEBUG=false`, `LOG_CHANNEL=stderr`,
+and the HTTPS deployment URL as `APP_URL`. Store the Laravel `APP_KEY` and
+hosted PostgreSQL credentials in the deployment environment. Use
+`DB_CONNECTION=pgsql` and the database-backed cache, session, and queue drivers.
+Run `php artisan migrate --force` from a console connected to the target
+database before checking `/up` and `/login` on the deployment URL.
+
+The Vercel configuration deploys the HTTP service. The full CRM also needs a
+queue worker, a scheduler, and durable private storage shared with the worker.
+Vercel Container Runtime storage is ephemeral. The production Compose setup
+above supplies the application processes and a persistent upload volume on a
+Docker host.
+
+See the [Laravel on Vercel guide](https://vercel.com/kb/guide/laravel-php-with-docker)
+and [Vercel Services documentation](https://vercel.com/docs/services).
+
 ## Image tags
 
 Stable version tags publish `1.2.3`, `1.2`, `1`, and `latest`.

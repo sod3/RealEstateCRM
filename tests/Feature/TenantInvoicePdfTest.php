@@ -39,7 +39,7 @@ function createTenantInvoicePdfFixture(?User $user = null): array
     ]);
     $user->update(['email' => 'john@example.com']);
     $property = Property::factory()->create([
-        'name' => 'Kos Sriwijaya',
+        'name' => 'Sriwijaya Boarding House',
         'address' => 'Jalan Merdeka 10',
         'postal_code' => '40123',
     ]);
@@ -69,7 +69,7 @@ function renderTenantInvoicePdfView(Invoice $invoice): string
     return view('invoices.pdf', [
         'currency' => 'IDR',
         'invoice' => $invoice,
-        'locale' => 'id',
+        'locale' => 'en',
         'siteName' => 'OpenKOS',
     ])->render();
 }
@@ -203,7 +203,7 @@ test('invoice PDF fingerprints use canonical locale values', function () {
     $fixture = createTenantInvoicePdfFixture();
     $artifact = app(InvoicePdfArtifact::class);
 
-    Setting::set('locale', 'id-ID');
+    Setting::set('locale', 'en-US');
     $aliasFingerprint = $artifact->fingerprint($fixture['invoice']);
 
     Setting::set('locale', 'id');
@@ -214,7 +214,7 @@ test('invoice PDF fingerprints use canonical locale values', function () {
 test('invoice PDF fingerprints change when translations change', function () {
     $fixture = createTenantInvoicePdfFixture();
     $artifact = app(InvoicePdfArtifact::class);
-    $path = lang_path('id.json');
+    $path = lang_path('en.json');
     $original = file_get_contents($path);
 
     expect($original)->toBeString();
@@ -279,22 +279,21 @@ test('invoice PDF view reflects the current aggregate for each payable state', f
     $expectedLabel = $expectedStatus === InvoiceStatus::Partial
         ? 'Partially Paid'
         : $expectedStatus->label();
-    $expectedLabel = __($expectedLabel, [], 'id');
 
     expect($invoice->status)->toBe($expectedStatus)
         ->and($html)
         ->toContain($invoice->reference)
         ->toContain($fixture['lease']->reference)
-        ->toContain('Kos Sriwijaya')
+        ->toContain('Sriwijaya Boarding House')
         ->toContain('Unit A-01')
-        ->toContain(__('Bill To', [], 'id'))
+        ->toContain('Bill To')
         ->toContain(e($fixture['tenant']->name))
-        ->toContain(__('Tenant ID', [], 'id').' '.$fixture['tenant']->id)
+        ->toContain('Tenant ID'.' '.$fixture['tenant']->id)
         ->toContain('john@example.com')
         ->toContain('+62 812 3456 7890')
-        ->toContain((string) Number::currency((float) $invoice->total, in: 'IDR', locale: 'id', precision: 0))
-        ->toContain((string) Number::currency((float) $invoice->amount_paid, in: 'IDR', locale: 'id', precision: 0))
-        ->toContain((string) Number::currency((float) $invoice->outstanding, in: 'IDR', locale: 'id', precision: 0))
+        ->toContain((string) Number::currency((float) $invoice->total, in: 'IDR', locale: 'en-US', precision: 0))
+        ->toContain((string) Number::currency((float) $invoice->amount_paid, in: 'IDR', locale: 'en-US', precision: 0))
+        ->toContain((string) Number::currency((float) $invoice->outstanding, in: 'IDR', locale: 'en-US', precision: 0))
         ->toContain($expectedLabel)
         ->toContain('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;')
         ->not->toContain('<script>');

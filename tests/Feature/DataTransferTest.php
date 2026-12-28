@@ -76,6 +76,24 @@ it('imports an explicit property rental model while keeping legacy files compati
         ->toBe(PropertyRentalMode::Hybrid);
 });
 
+it('imports locations from older Indonesian property exports', function () {
+    $user = User::factory()->owner()->create();
+    $csv = implode("\n", [
+        'slug,name,region_country_code,region_name,city_name',
+        'imported-residence,Imported Residence,ID,DKI Jakarta,Kota Jakarta Selatan',
+    ]);
+
+    $this->actingAs($user)->post(route('data-transfer.commit'), [
+        'dataset' => 'properties',
+        'file' => csvFile('properties.csv', $csv),
+    ])->assertSuccessful()->assertJsonPath('committed', true);
+
+    $property = Property::where('slug', 'imported-residence')->firstOrFail();
+
+    expect($property->region->name)->toBe('Jakarta Special Capital Region')
+        ->and($property->city->name)->toBe('South Jakarta City');
+});
+
 it('imports expenses without requiring status and keeps optional business fields', function () {
     $user = User::factory()->owner()->create();
     $property = Property::factory()->create(['slug' => 'expense-house']);

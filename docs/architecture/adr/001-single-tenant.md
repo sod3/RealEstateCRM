@@ -5,16 +5,16 @@
 
 ## Context
 
-OpenKOS replaces Excel + WhatsApp workflows for a kos (boarding house) owner. Each owner runs their own business with their own data, staff, and configuration. The alternatives were:
+OpenKOS replaces Excel + WhatsApp workflows for a boarding house owner. Each owner runs their own business with their own data, staff, and configuration. The alternatives were:
 
 - **Multi-tenant SaaS schema** — every table carries a `tenant_id`, every query is scoped, auth and billing become per-organization.
-- **Single tenant per installation** — one installation serves one kos business; isolation comes from running separate installations.
+- **Single tenant per installation** — one installation serves one boarding house business; isolation comes from running separate installations.
 
 Multi-tenancy taxes every feature (scoping bugs are data-leak bugs), and the target user is a self-hosting owner, not a platform operator.
 
 ## Decision
 
-We will build OpenKOS as a **single-tenant application**: one installation = one kos business = one owner.
+We will build OpenKOS as a **single-tenant application**: one installation = one boarding house business = one owner.
 
 Concretely:
 

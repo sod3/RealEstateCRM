@@ -156,7 +156,7 @@ status; whole-property occupancy does not mutate Unit statuses.
 
 ### Property Type
 
-Every property has a `type` (`properties.type`), backed by the `App\Models\PropertyType` Eloquent model: `boarding_house` (default), `apartment`, `villa`, `hostel`, `hotel`. The column defaults to `boarding_house`, so existing properties and any created without an explicit type are boarding houses. The model is a user-managed CRUD resource (`Settings\PropertyTypeController`) with `slug`, `label`, `is_active`, and `sort_order` columns. Property types exist so future business logic can branch on the type instead of assuming every property is a kos — no behaviour differs by type yet; it's the domain seam for that divergence.
+Every property has a `type` (`properties.type`), backed by the `App\Models\PropertyType` Eloquent model: `boarding_house` (default), `apartment`, `villa`, `hostel`, `hotel`. The column defaults to `boarding_house`, so existing properties and any created without an explicit type are boarding houses. The model is a user-managed CRUD resource (`Settings\PropertyTypeController`) with `slug`, `label`, `is_active`, and `sort_order` columns. Property types exist so future business logic can branch on the type instead of assuming every property is a boarding house — no behaviour differs by type yet; it's the domain seam for that divergence.
 
 ### Multi-Tenant Occupancy
 

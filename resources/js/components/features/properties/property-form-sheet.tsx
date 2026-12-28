@@ -126,7 +126,9 @@ export default function PropertyFormSheet({
                                 onChange={(e) =>
                                     setData('name', e.target.value)
                                 }
-                                placeholder={t('e.g. Garden View Boarding House')}
+                                placeholder={t(
+                                    'e.g. Garden View Boarding House',
+                                )}
                             />
                             <InputError message={errors.name} />
                         </div>

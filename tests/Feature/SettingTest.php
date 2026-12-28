@@ -21,13 +21,13 @@ describe('Setting', function () {
     });
 
     it('gets all settings as array', function () {
-        Setting::set('site_name', 'Kos Ku');
+        Setting::set('site_name', 'Garden View');
         Setting::set('country_code', 'XX');
 
         $all = Setting::get();
 
         expect($all)->toBeArray();
-        expect($all['site_name'])->toBe('Kos Ku');
+        expect($all['site_name'])->toBe('Garden View');
         expect($all['country_code'])->toBe('XX');
     });
 
@@ -42,20 +42,20 @@ describe('Setting', function () {
     });
 
     it('returns only specified keys', function () {
-        Setting::set('site_name', 'Kos Budi');
+        Setting::set('site_name', 'Budi Boarding House');
         Setting::set('country_code', 'ID');
-        Setting::set('locale', 'id');
+        Setting::set('locale', 'en');
 
         $result = Setting::some(['site_name', 'locale']);
 
         expect($result)->toHaveKeys(['site_name', 'locale']);
         expect($result)->not->toHaveKey('country_code');
-        expect($result['site_name'])->toBe('Kos Budi');
-        expect($result['locale'])->toBe('id');
+        expect($result['site_name'])->toBe('Budi Boarding House');
+        expect($result['locale'])->toBe('en');
     });
 
     it('loads stored settings once per lifecycle', function () {
-        Setting::set('site_name', 'Kos Ku');
+        Setting::set('site_name', 'Garden View');
         Setting::set('reminder_enabled', true, 'boolean');
 
         $settingsQueries = 0;
@@ -71,10 +71,10 @@ describe('Setting', function () {
             }
         });
 
-        expect(Setting::get('site_name'))->toBe('Kos Ku')
+        expect(Setting::get('site_name'))->toBe('Garden View')
             ->and(Setting::get('reminder_enabled'))->toBeTrue()
             ->and(Setting::some(['site_name', 'reminder_enabled']))->toMatchArray([
-                'site_name' => 'Kos Ku',
+                'site_name' => 'Garden View',
                 'reminder_enabled' => true,
             ])
             ->and(Setting::get())->toBeArray()
@@ -343,12 +343,12 @@ describe('Setting', function () {
     });
 
     it('includes defaults when getting all', function () {
-        Setting::set('site_name', 'Kos Saya');
+        Setting::set('site_name', 'Sunrise House');
 
         $all = Setting::get();
 
-        expect($all['site_name'])->toBe('Kos Saya');
-        expect($all['locale'])->toBe('id');
+        expect($all['site_name'])->toBe('Sunrise House');
+        expect($all['locale'])->toBe('en');
         expect($all['timezone'])->toBe('Asia/Jakarta');
     });
 });

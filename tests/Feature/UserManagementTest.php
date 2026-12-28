@@ -299,8 +299,8 @@ test('owner can resend invitation link for invited user', function () {
 
 test('assigned property scope limits non owner dashboard and property list', function () {
     $admin = User::factory()->admin()->create();
-    $assignedProperty = Property::factory()->create(['name' => 'Assigned Kos']);
-    $otherProperty = Property::factory()->create(['name' => 'Hidden Kos']);
+    $assignedProperty = Property::factory()->create(['name' => 'Assigned Boarding House']);
+    $otherProperty = Property::factory()->create(['name' => 'Hidden Boarding House']);
     Unit::factory()->count(2)->create(['property_id' => $assignedProperty->id]);
     Unit::factory()->count(3)->create(['property_id' => $otherProperty->id]);
 
@@ -312,7 +312,7 @@ test('assigned property scope limits non owner dashboard and property list', fun
         ->assertInertia(fn ($page) => $page
             ->where('stats.total_units', 2)
             ->has('stats.properties', 1)
-            ->where('stats.properties.0.name', 'Assigned Kos')
+            ->where('stats.properties.0.name', 'Assigned Boarding House')
         );
 
     $this->from(route('users.index'))->actingAs($admin)
@@ -320,7 +320,7 @@ test('assigned property scope limits non owner dashboard and property list', fun
         ->assertOk()
         ->assertInertia(fn ($page) => $page
             ->has('properties.data', 1)
-            ->where('properties.data.0.name', 'Assigned Kos')
+            ->where('properties.data.0.name', 'Assigned Boarding House')
         );
 });
 

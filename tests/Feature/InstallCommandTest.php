@@ -5,7 +5,7 @@ use App\Models\User;
 
 test('install command creates owner account and settings', function () {
     $this->artisan('app:install')
-        ->expectsQuestion('What is the name of this installation?', 'Kos Pak Budi')
+        ->expectsQuestion('What is the name of this installation?', 'Budi Boarding House')
         ->expectsQuestion('What country is this installation for?', 'ID')
         ->expectsQuestion('What is the application URL?', 'http://localhost')
         ->expectsQuestion('What timezone should be used?', 'Asia/Jakarta')
@@ -22,7 +22,7 @@ test('install command creates owner account and settings', function () {
     expect($user->email)->toBe('pakbudi@openkos.com');
     expect($user->hasRole('owner'))->toBeTrue();
 
-    expect(Setting::get('site_name'))->toBe('Kos Pak Budi');
+    expect(Setting::get('site_name'))->toBe('Budi Boarding House');
     expect(Setting::get('country_code'))->toBe('ID');
     expect(Setting::get('locale'))->toBe('en');
     expect(Setting::get('currency'))->toBe('IDR');

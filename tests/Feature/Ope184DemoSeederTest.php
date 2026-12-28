@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\PaymentAllocation;
 use App\Models\Property;
 use App\Models\Region;
+use App\Models\Setting;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\UnitRate;
@@ -32,6 +33,8 @@ it('seeds a complete currency-aware demo graph and can be rerun', function () {
     $demoInvoices = Invoice::query()->whereHas('lease', fn ($query) => $query->where('reference', 'like', 'ope-184-demo-%'));
 
     expect($demoProperties->count())->toBe(10)
+        ->and(Setting::get('locale'))->toBe('en')
+        ->and(Property::where('slug', 'ope-184-demo-kos-melati-indah')->sole()->name)->toBe('Jasmine Garden Boarding House')
         ->and(Unit::query()->whereHas('property', fn ($query) => $query->where('slug', 'like', 'ope-184-demo-%'))->count())->toBe(120)
         ->and(UnitRate::query()
             ->whereHas('unit.property', fn ($query) => $query->where('slug', 'like', 'ope-184-demo-%'))
@@ -97,6 +100,34 @@ it('seeds a complete currency-aware demo graph and can be rerun', function () {
         'payments' => Payment::query()->where('reference_number', 'like', 'ope-184-demo-%')->count(),
         'tickets' => MaintenanceTicket::query()->where('reference', 'like', 'ope-184-demo-ticket-%')->count(),
     ])->toBe($counts);
+});
+
+it('translates legacy demo fields in place while preserving edited content and relationships', function () {
+    $region = Region::factory()->create(['country_code' => 'ID', 'name' => 'Jawa Barat']);
+    $city = City::factory()->for($region)->create(['name' => 'Kota Bandung']);
+    $property = Property::factory()->create([
+        'slug' => 'ope-184-demo-kos-melati-indah',
+        'name' => 'Kos Melati Indah',
+        'address' => 'Jl. Melati No. 10, RT 03/RW 05',
+        'description' => 'Edited by the owner.',
+        'region_id' => $region->id,
+        'city_id' => $city->id,
+    ]);
+    Setting::set('locale', 'id');
+
+    $migration = require database_path('migrations/2026_09_24_000000_convert_builtin_content_to_english.php');
+    $migration->up();
+    $migration->up();
+
+    $property->refresh();
+    expect(Setting::get('locale'))->toBe('en')
+        ->and($property->name)->toBe('Jasmine Garden Boarding House')
+        ->and($property->address)->toBe('10 Melati Street, Neighborhood 03, Community 05')
+        ->and($property->description)->toBe('Edited by the owner.')
+        ->and($property->region_id)->toBe($region->id)
+        ->and($property->city_id)->toBe($city->id)
+        ->and($property->region->name)->toBe('West Java')
+        ->and($property->city->name)->toBe('Bandung City');
 });
 
 it('preserves the OPE-177 dataset when the normal demo seed runs', function () {

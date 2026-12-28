@@ -197,7 +197,7 @@ test('invoice reminder events notify tenants with a configured route', function 
     Notification::assertSentTo(
         $tenant,
         RentReminder::class,
-        fn (RentReminder $notification): bool => $notification->locale === 'id',
+        fn (RentReminder $notification): bool => $notification->locale === 'en',
     );
 });
 
@@ -215,7 +215,7 @@ test('lease expiration command creates only one notification at thirty days', fu
     expect($tenant->notifications()->where('type', 'lease_expiring')->count())->toBe(1);
 });
 
-test('lease expiration notifications use the configured locale', function () {
+test('lease expiration notifications use English with a legacy saved locale', function () {
     Setting::set('locale', 'id');
     $tenant = Tenant::factory()->withUser()->create();
     Lease::factory()->create([
@@ -225,5 +225,5 @@ test('lease expiration notifications use the configured locale', function () {
 
     $this->artisan('app:send-lease-expiration-notifications')->assertSuccessful();
 
-    expect($tenant->notifications()->first()->data['title'])->toBe('Pengingat berakhirnya sewa');
+    expect($tenant->notifications()->first()->data['title'])->toBe('Lease expiration reminder');
 });

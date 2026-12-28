@@ -29,7 +29,6 @@ describe('General settings page', function () {
             ->patch(route('settings.general.update'), [
                 'site_name' => 'Tenant Attempt',
                 'country_code' => 'ID',
-                'locale' => 'id',
                 'currency' => 'IDR',
                 'timezone' => 'Asia/Jakarta',
                 'lease_id_prefix' => 'TEN',
@@ -43,7 +42,6 @@ describe('General settings page', function () {
 
         Setting::set('site_name', 'OpenKOS');
         Setting::set('country_code', 'ID');
-        Setting::set('locale', 'id');
         Setting::set('currency', 'IDR');
         Setting::set('timezone', 'Asia/Jakarta');
         Setting::set('lease_id_prefix', 'LSX');
@@ -56,7 +54,8 @@ describe('General settings page', function () {
                 ->component('settings/general')
                 ->has('settings.site_name')
                 ->has('settings.country_code')
-                ->has('settings.locale')
+                ->missing('settings.locale')
+                ->missing('locale_options')
                 ->has('settings.currency')
                 ->where('settings.supported_currencies', ['IDR'])
                 ->has('settings.timezone')
@@ -142,21 +141,21 @@ describe('General settings page', function () {
         expect(Setting::get('invoice_pdf_enabled'))->toBeTrue();
     });
 
-    it('normalizes locale aliases before saving and translating the success flash', function () {
+    it('accepts English aliases from older clients', function () {
         $owner = User::factory()->owner()->create();
 
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
                 'country_code' => 'ID',
-                'locale' => 'id-ID',
+                'locale' => 'en-US',
                 'currency' => 'IDR',
                 'timezone' => 'Asia/Jakarta',
             ])
             ->assertRedirect(route('settings.general.edit'))
-            ->assertSessionHas('inertia.flash_data.toast.message', 'Pengaturan umum diperbarui.');
+            ->assertSessionHas('inertia.flash_data.toast.message', 'General settings updated.');
 
-        expect(Setting::get('locale'))->toBe('id')
-            ->and(app()->getLocale())->toBe('id');
+        expect(Setting::get('locale'))->toBe('en')
+            ->and(app()->getLocale())->toBe('en');
     });
 
     it('rejects unsupported locales', function () {
@@ -165,7 +164,7 @@ describe('General settings page', function () {
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
                 'country_code' => 'ID',
-                'locale' => 'fr',
+                'locale' => 'id',
                 'currency' => 'IDR',
                 'timezone' => 'Asia/Jakarta',
             ])
@@ -249,7 +248,6 @@ describe('General settings page', function () {
             ->patch(route('settings.general.update'), [
                 'site_name' => 'OpenKOS',
                 'country_code' => 'USA',
-                'locale' => 'id',
                 'currency' => 'IDR',
                 'timezone' => 'Asia/Jakarta',
                 'lease_id_prefix' => 'LSX',
@@ -265,7 +263,6 @@ describe('General settings page', function () {
             ->patch(route('settings.general.update'), [
                 'site_name' => 'OpenKOS',
                 'country_code' => 'ID',
-                'locale' => 'id',
                 'currency' => 'INR',
                 'timezone' => 'Asia/Jakarta',
                 'lease_id_prefix' => 'LSX',
@@ -281,7 +278,6 @@ describe('General settings page', function () {
             ->patch(route('settings.general.update'), [
                 'site_name' => 'OpenKOS',
                 'country_code' => 'ID',
-                'locale' => 'id',
                 'currency' => 'IDR',
                 'timezone' => 'Invalid/Timezone',
                 'lease_id_prefix' => 'LSX',
@@ -297,7 +293,6 @@ describe('General settings page', function () {
             ->patch(route('settings.general.update'), [
                 'site_name' => 'OpenKOS',
                 'country_code' => 'ID',
-                'locale' => 'id',
                 'currency' => 'IDR',
                 'timezone' => 'Asia/Jakarta',
                 'lease_id_prefix' => 'LSX',
