@@ -5,6 +5,8 @@ namespace App\Services\Settings;
 use App\Models\Setting;
 use App\Services\Payments\MoneyConverter;
 use InvalidArgumentException;
+use MongoDB\Laravel\Connection as MongoConnection;
+use RuntimeException;
 
 final class InstallationCurrencySettings
 {
@@ -53,11 +55,25 @@ final class InstallationCurrencySettings
      * Lock currency settings for a transaction that changes currency settings
      * or creates new rate variants.
      *
-     * This relies on row-level SELECT ... FOR UPDATE support from the
-     * supported production database drivers. SQLite's lockForUpdate is a no-op.
+     * SQL databases lock the setting rows. MongoDB transactions serialize
+     * currency changes by updating the same coordination document.
      */
     public function lockForUpdate(): void
     {
+        $connection = (new Setting)->getConnection();
+
+        if ($connection instanceof MongoConnection) {
+            $updated = $connection->table('settings_write_locks')
+                ->where('id', 'installation_currency')
+                ->increment('version');
+
+            if ($updated !== 1) {
+                throw new RuntimeException('The MongoDB currency lock document is missing.');
+            }
+
+            return;
+        }
+
         Setting::query()
             ->whereIn('key', ['currency', 'supported_currencies'])
             ->lockForUpdate()

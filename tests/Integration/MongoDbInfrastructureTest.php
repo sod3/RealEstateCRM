@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Setting;
+use App\Services\Settings\InstallationCurrencySettings;
+use Database\Seeders\SettingSeeder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
@@ -8,7 +11,7 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class);
 
-it('persists transactions, sessions, cache, and queued jobs through the MongoDB driver', function (): void {
+it('persists settings, transactions, sessions, cache, and queued jobs in MongoDB', function (): void {
     $uri = getenv('MONGODB_TEST_URI');
 
     if ($uri === false || $uri === '') {
@@ -24,6 +27,24 @@ it('persists transactions, sessions, cache, and queued jobs through the MongoDB 
     $connection = DB::connection('mongodb');
 
     try {
+        $this->artisan('migrate', [
+            '--database' => 'mongodb',
+            '--path' => 'database/migrations/mongodb',
+            '--force' => true,
+        ])->assertSuccessful();
+
+        DB::usingConnection('mongodb', function () use ($connection): void {
+            $this->seed(SettingSeeder::class);
+            $connection->transaction(function (): void {
+                app(InstallationCurrencySettings::class)->lockForUpdate();
+                Setting::set('site_name', 'OpenKOS MongoDB');
+            });
+
+            expect(Setting::get('locale'))->toBe('en')
+                ->and(Setting::get('site_name'))->toBe('OpenKOS MongoDB')
+                ->and($connection->table('settings_write_locks')->where('id', 'installation_currency')->value('version'))->toBe(1);
+        });
+
         $records = $connection->table('transaction_test');
         $connection->transaction(fn () => $records->insert(['id' => 42, 'value' => 'committed']));
 
