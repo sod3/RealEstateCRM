@@ -27,7 +27,7 @@ ENV APP_ENV=production \
     CACHE_STORE=array \
     QUEUE_CONNECTION=sync
 
-RUN install-php-extensions zip
+RUN install-php-extensions mongodb zip
 
 RUN composer install \
     --no-dev \
@@ -69,6 +69,7 @@ RUN install-php-extensions \
         bcmath \
         gd \
         intl \
+        mongodb \
         opcache \
         pcntl \
         pdo_pgsql \
