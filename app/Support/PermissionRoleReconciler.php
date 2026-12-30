@@ -5,7 +5,6 @@ namespace App\Support;
 use App\Enums\Permission;
 use App\Enums\Role as RoleEnum;
 use App\Models\Role;
-use Spatie\Permission\Models\Permission as SpatiePermission;
 use Spatie\Permission\PermissionRegistrar;
 
 final class PermissionRoleReconciler
@@ -29,10 +28,12 @@ final class PermissionRoleReconciler
 
     public function reconcile(): void
     {
-        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $registrar = app(PermissionRegistrar::class);
+        $registrar->forgetCachedPermissions();
+        $permissionModel = $registrar->getPermissionClass();
 
         foreach (Permission::all() as $permission) {
-            SpatiePermission::findOrCreate($permission->value);
+            $permissionModel::findOrCreate($permission->value);
         }
 
         $this->syncOwner();
@@ -66,7 +67,7 @@ final class PermissionRoleReconciler
             $role->givePermissionTo($transferPermissions);
         }
 
-        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $registrar->forgetCachedPermissions();
     }
 
     private function syncOwner(): void

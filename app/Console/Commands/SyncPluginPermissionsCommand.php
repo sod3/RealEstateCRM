@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use OpenKOS\Platform\Permission\PermissionRegistry;
-use Spatie\Permission\Models\Permission;
+use Spatie\Permission\PermissionRegistrar;
 
 class SyncPluginPermissionsCommand extends Command
 {
@@ -15,9 +15,10 @@ class SyncPluginPermissionsCommand extends Command
     public function handle(PermissionRegistry $registry): int
     {
         $guard = config('auth.defaults.guard', 'web');
+        $permissionModel = app(PermissionRegistrar::class)->getPermissionClass();
 
         foreach (array_keys($registry->all()) as $name) {
-            Permission::findOrCreate($name, $guard);
+            $permissionModel::findOrCreate($name, $guard);
         }
 
         $this->info(count($registry->all()).' plugin permission(s) synced.');

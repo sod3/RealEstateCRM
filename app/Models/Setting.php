@@ -3,25 +3,21 @@
 namespace App\Models;
 
 use App\Concerns\SerializesDatesWithTimezone;
+use App\Database\QueriesMongoDocument;
 use App\Services\Settings\SettingCaster;
 use App\Services\Settings\SettingManager;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use MongoDB\Laravel\Connection as MongoConnection;
 
 class Setting extends Model
 {
-    use HasFactory, SerializesDatesWithTimezone;
+    use HasFactory, QueriesMongoDocument, SerializesDatesWithTimezone;
 
     protected $fillable = ['key', 'value', 'type'];
 
-    public function newQuery()
+    protected function mongoDocument(): string
     {
-        if (static::class === self::class && $this->getConnection() instanceof MongoConnection) {
-            return (new MongoSetting)->setConnection($this->getConnectionName())->newQuery();
-        }
-
-        return parent::newQuery();
+        return MongoSetting::class;
     }
 
     public static function get(?string $key = null): mixed

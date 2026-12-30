@@ -3,13 +3,13 @@
 namespace App\Console\Commands;
 
 use App\Enums\Role;
+use App\Models\Role as SpatieRole;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Models\Role as SpatieRole;
 
 class InstallCommand extends Command
 {

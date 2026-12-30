@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\SerializesDatesWithTimezone;
+use App\Database\QueriesMongoDocument;
 use App\Enums\Role;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -24,8 +25,13 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasRoles, Notifiable, PasskeyAuthenticatable, SerializesDatesWithTimezone, TwoFactorAuthenticatable {
+    use HasFactory, HasRoles, Notifiable, PasskeyAuthenticatable, QueriesMongoDocument, SerializesDatesWithTimezone, TwoFactorAuthenticatable {
         HasRoles::hasRole as protected traitHasRole;
+    }
+
+    protected function mongoDocument(): string
+    {
+        return MongoUser::class;
     }
 
     /**

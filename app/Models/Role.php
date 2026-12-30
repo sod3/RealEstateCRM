@@ -3,12 +3,18 @@
 namespace App\Models;
 
 use App\Concerns\SerializesDatesWithTimezone;
+use App\Database\QueriesMongoDocument;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Permission\Models\Role as SpatieRole;
 
 class Role extends SpatieRole
 {
-    use SerializesDatesWithTimezone;
+    use QueriesMongoDocument, SerializesDatesWithTimezone;
+
+    protected function mongoDocument(): string
+    {
+        return MongoRole::class;
+    }
 
     protected $fillable = [
         'name',

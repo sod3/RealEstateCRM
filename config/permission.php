@@ -1,8 +1,12 @@
 <?php
 
+use App\Models\MongoPermission;
+use App\Models\MongoRole;
 use Spatie\Permission\DefaultTeamResolver;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+
+$usesMongo = env('DB_CONNECTION') === 'mongodb';
 
 return [
 
@@ -17,7 +21,7 @@ return [
          * `Spatie\Permission\Contracts\Permission` contract.
          */
 
-        'permission' => App\Models\Permission::class,
+        'permission' => $usesMongo ? MongoPermission::class : App\Models\Permission::class,
 
         /*
          * When using the "HasRoles" trait from this package, we need to know which
@@ -28,7 +32,7 @@ return [
          * `Spatie\Permission\Contracts\Role` contract.
          */
 
-        'role' => App\Models\Role::class,
+        'role' => $usesMongo ? MongoRole::class : App\Models\Role::class,
 
         /*
          * When using the "Teams" feature from this package, we need to know which

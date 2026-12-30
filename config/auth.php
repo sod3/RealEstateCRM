@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\MongoUser;
 use App\Models\User;
 
 return [
@@ -64,7 +65,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => env('AUTH_MODEL', env('DB_CONNECTION') === 'mongodb' ? MongoUser::class : User::class),
         ],
 
         // 'users' => [
