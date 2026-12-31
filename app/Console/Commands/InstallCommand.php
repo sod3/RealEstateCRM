@@ -6,19 +6,27 @@ use App\Enums\Role;
 use App\Models\Role as SpatieRole;
 use App\Models\Setting;
 use App\Models\User;
+use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\SettingSeeder;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use MongoDB\Laravel\Connection as MongoConnection;
 
 class InstallCommand extends Command
 {
-    protected $signature = 'app:install {--fresh : Wipe all tables before migrating}';
+    protected $signature = 'app:install {--fresh : Wipe all tables before migrating} {--from-env : Provision a MongoDB installation with deployment credentials}';
 
     protected $description = 'Setup the initial owner account for OpenKOS';
 
     public function handle(): int
     {
+        if ($this->option('from-env')) {
+            return $this->installFromEnvironment();
+        }
+
         $this->setupEnvironment();
 
         $migrateArgs = ['--force' => true, '--quiet' => true];
@@ -66,7 +74,7 @@ class InstallCommand extends Command
         } while ($password !== $confirm);
 
         $this->call('db:seed', [
-            '--class' => 'Database\Seeders\RoleAndPermissionSeeder',
+            '--class' => RoleAndPermissionSeeder::class,
             '--force' => true,
         ]);
 
@@ -87,20 +95,76 @@ class InstallCommand extends Command
             'APP_URL' => $appUrl,
         ]);
 
-        $user = User::create([
-            'name' => $name,
-            'email' => $email,
-            'password' => Hash::make($password),
-        ]);
-        $user->markEmailAsVerified();
-
-        $role = SpatieRole::findOrCreate(Role::Owner->value);
-        $user->assignRole($role);
+        $this->createOwner($name, $email, $password);
 
         $this->info('OpenKOS has been installed successfully!');
         $this->warn("Owner account created: {$name} ({$email})");
 
         return self::SUCCESS;
+    }
+
+    private function installFromEnvironment(): int
+    {
+        $connection = DB::connection();
+        if (! $connection instanceof MongoConnection || $this->option('fresh')) {
+            $this->error('Environment installation requires MongoDB and keeps existing data.');
+
+            return self::FAILURE;
+        }
+
+        $email = filter_var(getenv('OPENKOS_INSTALL_OWNER_EMAIL'), FILTER_VALIDATE_EMAIL);
+        $password = getenv('OPENKOS_INSTALL_OWNER_PASSWORD');
+        if ($email === false || $password === false || strlen($password) < 16 || strlen($password) > 72) {
+            $this->error('Set a valid owner email and an installation password of 16 to 72 bytes.');
+
+            return self::FAILURE;
+        }
+
+        return Cache::store('mongodb')->lock('openkos:install', 180)->block(45, function () use ($connection, $email, $password): int {
+            $result = $this->call('migrate', [
+                '--database' => $connection->getName(),
+                '--path' => 'database/migrations/mongodb',
+                '--force' => true,
+                '--quiet' => true,
+            ]);
+
+            if ($result !== self::SUCCESS) {
+                return $result;
+            }
+
+            $ownerRole = SpatieRole::query()->where('name', Role::Owner->value)->where('guard_name', 'web')->first();
+            if ($ownerRole?->users()->exists()) {
+                return self::SUCCESS;
+            }
+
+            if (User::where('email', $email)->exists()) {
+                $this->error('The requested email is already registered.');
+
+                return self::FAILURE;
+            }
+
+            if (! Setting::query()->exists()) {
+                app(SettingSeeder::class)->run();
+            }
+
+            app(RoleAndPermissionSeeder::class)->run();
+            $this->createOwner('OpenKOS Owner', $email, $password);
+
+            return self::SUCCESS;
+        });
+    }
+
+    private function createOwner(string $name, string $email, string $password): void
+    {
+        DB::transaction(function () use ($name, $email, $password): void {
+            $user = User::create([
+                'name' => $name,
+                'email' => $email,
+                'password' => Hash::make($password),
+            ]);
+            $user->markEmailAsVerified();
+            $user->assignRole(SpatieRole::findOrCreate(Role::Owner->value));
+        });
     }
 
     protected function updateEnv(array $values): void

@@ -21,8 +21,10 @@ use App\Services\PublicPortal\PublicPortalMetadataResolver;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
+use MongoDB\Laravel\Connection as MongoConnection;
 
 final class PublicListingController extends Controller
 {
@@ -119,6 +121,17 @@ final class PublicListingController extends Controller
      */
     private function indexData(): array
     {
+        $connection = DB::connection();
+        if ($connection instanceof MongoConnection && ! $connection->table('properties')
+            ->where('is_active', true)
+            ->where('is_published', true)
+            ->whereNotNull('public_slug')
+            ->where('public_slug', '<>', '')
+            ->whereNull('deleted_at')
+            ->exists()) {
+            return [];
+        }
+
         $properties = $this->publicProperties()->get();
         $propertiesWithUnitInventory = $properties->filter(
             fn (Property $property): bool => $property->rental_mode->supportsUnitInventory(),

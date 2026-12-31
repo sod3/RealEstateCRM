@@ -19,19 +19,40 @@ use App\Models\Region;
 use App\Models\Setting;
 use App\Models\Unit;
 use App\Repositories\DashboardRepository;
+use App\Repositories\MongoOverviewRepository;
 use App\Support\DateTimeFormatter;
 use Brick\Math\BigDecimal;
 use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
+use MongoDB\Laravel\Connection as MongoConnection;
 
 class OverviewController extends Controller
 {
-    public function __invoke(Request $request, OverviewStatsCalculator $finance, DashboardRepository $repository): Response
+    public function __invoke(Request $request, OverviewStatsCalculator $finance, DashboardRepository $repository, MongoOverviewRepository $mongo): Response
     {
+        $now = now();
+        $connection = DB::connection();
+        if ($connection instanceof MongoConnection) {
+            $data = $mongo->load($connection, $request->user(), $now);
+
+            return $this->renderOverview($finance, $now, $data['finance'], $data['statistics'], [
+                'overdue_invoices' => [
+                    'count' => $data['overdue_invoices']->count(),
+                    'amounts' => $this->aggregateMoney($data['overdue_invoices']),
+                ],
+                'due_today' => $data['due_today'],
+                'open_maintenance' => $data['open_maintenance'],
+                'leases_ending_soon' => $data['leases_ending_soon'],
+                'pending_payment_verification' => $data['pending_payment_verification'],
+            ], $this->recentActivity($data['logs'], $data['payments'], $data['invoices']), $data['forms']);
+        }
+
         $properties = Property::query()
             ->when(! $request->user()->isOwner(), fn (Builder $q) => $q->whereHas(
                 'users',
@@ -56,11 +77,6 @@ class OverviewController extends Controller
             ])
             ->orderBy('name')
             ->get(['id', 'name', 'slug']);
-
-        $totalUnits = $properties->sum('units_count');
-        $occupiedUnits = $properties->sum('occupied_units_count');
-        $maintenanceUnits = $properties->sum('maintenance_units_count');
-        $unavailableUnits = $properties->sum('unavailable_units_count');
 
         $accessibleProperties = Property::query()
             ->when(! $request->user()->isOwner(), fn (Builder $q) => $q->whereHas(
@@ -105,9 +121,7 @@ class OverviewController extends Controller
         $attention = [
             'overdue_invoices' => [
                 'count' => $overdueInvoices->count(),
-                'amounts' => $this->aggregateMoney($overdueInvoices, fn (Invoice $invoice): string => BigDecimal::of((string) $invoice->total)
-                    ->minus((string) $invoice->amount_paid)
-                    ->toString()),
+                'amounts' => $this->aggregateMoney($overdueInvoices),
             ],
             'due_today' => $dueTodayInvoices,
             'open_maintenance' => $openMaintenance,
@@ -143,19 +157,6 @@ class OverviewController extends Controller
             ? Invoice::query()->whereIn('id', $invoiceIds)->get()->keyBy('id')
             : collect();
 
-        $recentActivity = $auditLogs
-            ->map(fn (AuditLog $log) => [
-                'id' => $log->id,
-                'description' => $this->describeAudit($log),
-                'created_at' => DateTimeFormatter::iso($log->created_at),
-                'subject_type' => $log->auditable_type,
-                'subject_id' => $log->auditable_id,
-                'actor_name' => $log->actor?->name ?? 'System',
-                'action_url' => $this->resolveActionUrl($log, $payments, $invoices),
-            ])
-            ->values()
-            ->toArray();
-
         $ticketFormUnitQuery = Unit::query()
             ->select(['id', 'slug', 'name', 'property_id', 'status'])
             ->withCount(['leases as active_lease_count' => fn (Builder $q) => $q->active()])
@@ -187,16 +188,36 @@ class OverviewController extends Controller
 
         $propertyTypes = PropertyType::active()->ordered()->get(['slug', 'label', 'default_rental_mode']);
 
-        $now = now();
-        $financeData = $repository->overviewFinance($accessibleProperties, $now);
-        $financeResult = [
-            ...$finance->computeFinance($financeData, $now),
-            'expenses' => $finance->computeExpenses($financeData['expenses'], $now),
-        ];
+        return $this->renderOverview($finance, $now, $repository->overviewFinance($accessibleProperties, $now), $properties, $attention,
+            $this->recentActivity($auditLogs, $payments, $invoices), [
+                'properties' => $ticketFormProperties,
+                'units' => $ticketFormUnits,
+                'transferUnits' => $ticketFormTransferUnits,
+                'regions' => $regions,
+                'propertyTypes' => $propertyTypes,
+            ]);
+    }
+
+    private function renderOverview(
+        OverviewStatsCalculator $finance,
+        CarbonInterface $now,
+        array $financeData,
+        Collection $properties,
+        array $attention,
+        array $recentActivity,
+        array $forms,
+    ): Response {
+        $totalUnits = $properties->sum('units_count');
+        $occupiedUnits = $properties->sum('occupied_units_count');
+        $maintenanceUnits = $properties->sum('maintenance_units_count');
+        $unavailableUnits = $properties->sum('unavailable_units_count');
 
         return Inertia::render('dashboard/overview', [
             'attention' => $attention,
-            'finance' => $financeResult,
+            'finance' => [
+                ...$finance->computeFinance($financeData, $now),
+                'expenses' => $finance->computeExpenses($financeData['expenses'], $now),
+            ],
             'stats' => [
                 'total_units' => $totalUnits,
                 'occupied_units' => $occupiedUnits,
@@ -206,7 +227,7 @@ class OverviewController extends Controller
                 'occupancy_percentage' => $totalUnits > 0
                     ? round(($occupiedUnits / $totalUnits) * 100)
                     : 0,
-                'properties' => $properties->map(fn (Property $p) => [
+                'properties' => $properties->map(fn (object $p) => [
                     'id' => $p->id,
                     'name' => $p->name,
                     'slug' => $p->slug,
@@ -221,12 +242,21 @@ class OverviewController extends Controller
                 ])->values()->toArray(),
             ],
             'recent_activity' => $recentActivity,
-            'properties' => $ticketFormProperties,
-            'units' => $ticketFormUnits,
-            'transferUnits' => $ticketFormTransferUnits,
-            'regions' => $regions,
-            'propertyTypes' => $propertyTypes,
+            ...$forms,
         ]);
+    }
+
+    private function recentActivity(Collection $auditLogs, Collection $payments, Collection $invoices): array
+    {
+        return $auditLogs->map(fn (AuditLog $log) => [
+            'id' => $log->id,
+            'description' => $this->describeAudit($log),
+            'created_at' => DateTimeFormatter::iso($log->created_at),
+            'subject_type' => $log->auditable_type,
+            'subject_id' => $log->auditable_id,
+            'actor_name' => $log->actor?->name ?? 'System',
+            'action_url' => $this->resolveActionUrl($log, $payments, $invoices),
+        ])->values()->all();
     }
 
     private function describeAudit(AuditLog $log): string
@@ -286,16 +316,17 @@ class OverviewController extends Controller
     }
 
     /**
-     * @param  Collection<int, Invoice>  $invoices
+     * @param  Collection<int, object>  $invoices
      * @return array<int, array{currency: string, amount: string}>
      */
-    private function aggregateMoney(Collection $invoices, callable $amount): array
+    private function aggregateMoney(Collection $invoices): array
     {
         return $invoices
-            ->groupBy(fn (Invoice $invoice): string => $invoice->currency)
-            ->map(function (Collection $invoices, string $currency) use ($amount): array {
+            ->groupBy(fn (object $invoice): string => $invoice->currency)
+            ->map(function (Collection $invoices, string $currency): array {
                 $total = $invoices->reduce(
-                    fn (BigDecimal $total, Invoice $invoice): BigDecimal => $total->plus($amount($invoice)),
+                    fn (BigDecimal $total, object $invoice): BigDecimal => $total->plus((string) $invoice->total)
+                        ->minus((string) ($invoice->amount_paid ?? 0)),
                     BigDecimal::zero(),
                 );
 

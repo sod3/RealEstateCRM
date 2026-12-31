@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Database\HasMongoIntegerId;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 final class MongoUser extends User
 {
@@ -20,5 +21,10 @@ final class MongoUser extends User
     public function getMorphClass()
     {
         return (new User)->getMorphClass();
+    }
+
+    public function tenant(): HasOne
+    {
+        return $this->hasOne(MongoTenant::class, 'user_id');
     }
 }

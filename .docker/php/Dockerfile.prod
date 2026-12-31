@@ -72,7 +72,6 @@ RUN install-php-extensions \
         mongodb \
         opcache \
         pcntl \
-        pdo_pgsql \
         zip
 
 COPY --from=dependencies /app/vendor /app/vendor
